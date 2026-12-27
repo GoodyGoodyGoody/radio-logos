@@ -1,0 +1,35 @@
+name: Add a radio station logo
+description: Attach a radio station logo if you would rather not open a pull request.
+title: "[Radio Logo] "
+labels: ["logo-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to send a radio station logo without making a pull request.
+        - **Only the station's own current logo** (no fan art or screenshots).
+        - **PNG, JPEG, or WebP only** — at most **500 KB**, **100 to 2,000 pixels** on each side, no SVG and no animation.
+        - Logos belong to their respective owners and are removed when they ask (`info@broadcastatlas.com`).
+  - type: input
+    id: station_id
+    attributes:
+      label: Radio Browser Station UUID
+      description: The exact station UUID from https://www.radio-browser.info/ (lowercase UUID).
+      placeholder: 962c5f9e-0601-11e8-ae97-52543be04c81
+    validations:
+      required: true
+  - type: textarea
+    id: logo
+    attributes:
+      label: Logo picture
+      description: Drag and drop or paste the PNG, JPEG, or WebP logo file here.
+      placeholder: Drop your logo image here
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Quick check
+      options:
+        - label: This is the station's own current logo (static PNG, JPEG, or WebP, not SVG or animated).
+          required: true

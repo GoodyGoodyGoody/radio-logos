@@ -1,0 +1,53 @@
+name: Fill radio station logos
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: radio-logos-main
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch new station logos (at most 1000, one request per second)
+        run: node fetch.mjs --apply --cap=1000
+      - name: Commit once if changed
+        run: |
+          if test -n "$(git status --porcelain)"; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add manifest.json index.csv missing.json fetch-state.json README.md
+            if [ -d stations ]; then git add stations; fi
+            if [ -f removed.json ]; then git add removed.json; fi
+            git commit -m 'Fetch new radio station logos and update index'
+            git push origin HEAD:main
+          fi
+      # GITHUB_TOKEN commits do not trigger branch-based Pages builds. Deploy here.
+      - uses: actions/configure-pages@v5
+      - name: Prepare only public site files
+        run: |
+          mkdir _site
+          cp -r index.html search.js manifest.json index.csv missing.json README.md .nojekyll _site/
+          if [ -d stations ]; then cp -r stations _site/; fi
+          if [ -f takedowns.json ]; then cp takedowns.json _site/; fi
+          if [ -f removed.json ]; then cp removed.json _site/; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
