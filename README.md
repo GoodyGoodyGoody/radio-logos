@@ -12,7 +12,7 @@ a last choice after `stations/`; the daily public manifest indexes them too.
 You can [search by station name, country, or Radio Browser ID and copy a logo address](https://radio-logos.broadcastatlas.com/).
 
 <!-- coverage:start -->
-Hosted: **18,026 radio station logos** (69,156 stations in Radio Browser; 371 recently missing, 0 taken down).
+Hosted: **18,493 radio station logos** (69,184 stations in Radio Browser; 543 recently missing, 0 taken down).
 <!-- coverage:end -->
 
 ## Add a radio station logo
