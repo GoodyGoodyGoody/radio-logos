@@ -18,6 +18,7 @@ const RADIO_BROWSER_MIRRORS = [
 const USER_AGENT = 'BroadcastAtlas-RadioLogos/1.0 (+https://radio-logos.broadcastatlas.com)';
 const STATION_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const STATION_FILE_RE = /^stations\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(png|jpe?g|webp)$/i;
+const madeFile = file => typeof file === 'string' && stationFile(file.replace(/^made\//, 'stations/')) !== null && file.startsWith('made/');
 const ADULT_TAG_RE = /(?:^|,|\s)(?:adult|nsfw|xxx|porn|erotic|18\+)(?:$|,|\s)/i;
 
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
@@ -199,7 +200,7 @@ export async function run({ dir, stations: rawStations, apply = false, cap = 100
   const skipList = await optionalJson(join(dir, 'skip.json'), []);
   const missing = await optionalJson(join(dir, 'missing.json'), []);
   const state = await optionalJson(join(dir, 'fetch-state.json'), { cursor: '', host_retry_after: {} });
-  if (manifest.version !== 1 || !Array.isArray(manifest.stations) || !Array.isArray(blocked) ||
+  if (manifest.version !== 1 || !Array.isArray(manifest.stations) || !Array.isArray(blocked) || !blocked.every(f => stationFile(f) || madeFile(f)) ||
     !Array.isArray(removedList) || !Array.isArray(skipList) ||
     !skipList.every(id => typeof id === 'string' && STATION_UUID_RE.test(id)) ||
     !Array.isArray(missing) || typeof state.cursor !== 'string') {
@@ -262,6 +263,20 @@ export async function run({ dir, stations: rawStations, apply = false, cap = 100
     }
   }
 
+  const madeItems = await readdir(join(dir, 'made'), { withFileTypes: true }).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
+  const madeEntries = [];
+  for (const item of madeItems) {
+    if (item.name.startsWith('.')) continue;
+    const file = `made/${item.name}`;
+    if (!item.isFile() || item.isSymbolicLink() || !madeFile(file) || blockedFiles.has(file)) throw new Error('Invalid or taken-down made picture');
+    const bytes = await readFile(join(dir, file));
+    if (!bytes.length || bytes.length > MAX_IMAGE || !inspectStaticImage(bytes)) throw new Error('Invalid made image');
+    madeEntries.push({ file, station_id: stationFile(file.replace(/^made\//, 'stations/')).station_id,
+      bytes: bytes.length, sha256: digest(bytes) });
+  }
+  madeEntries.sort((a, b) => compare(a.file, b.file));
+  for (const prev of manifest.made ?? []) if (!madeEntries.some(e => e.file === prev.file) && !blockedFiles.has(prev.file)) removedFiles.add(prev.file);
+
   const missingById = new Map(missing.map(m => [m.station_id, m]));
   const pending = sources.filter(s =>
     s.favicon &&
@@ -301,7 +316,7 @@ export async function run({ dir, stations: rawStations, apply = false, cap = 100
   const readme = await readFile(join(dir, 'README.md'), 'utf8');
   if (!/<!-- coverage:start -->[\s\S]*?<!-- coverage:end -->/.test(readme)) throw new Error('README coverage marker missing; nothing written');
 
-  const generated = new Set(['manifest.json', 'missing.json', 'removed.json', 'fetch-state.json', 'index.csv', 'README.md']);
+  const generated = new Set(['manifest.json', 'missing.json', 'removed.json', 'fetch-state.json', 'index.csv', 'README.md', 'takedowns.json']);
   async function overhead(path, relative = '') {
     let total = 0;
     for (const item of await readdir(path, { withFileTypes: true })) {
@@ -329,7 +344,8 @@ export async function run({ dir, stations: rawStations, apply = false, cap = 100
     const coverage = coverageFor(sorted);
     const files = new Map();
     const putJson = (file, value) => files.set(file, Buffer.from(JSON.stringify(value, null, 2) + '\n'));
-    putJson('manifest.json', { version: 1, stations: sorted, coverage });
+    putJson('manifest.json', { version: 1, stations: sorted, ...(madeEntries.length || manifest.made ? { made: madeEntries } : {}), coverage });
+    putJson('takedowns.json', blocked);
     putJson('missing.json', absent);
     if (removedSorted.length) putJson('removed.json', removedSorted);
     putJson('fetch-state.json', { cursor: state.cursor, host_retry_after: hostRetryAfter });

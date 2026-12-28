@@ -4,6 +4,11 @@ Free, public collection of radio station logos, served at
 `https://radio-logos.broadcastatlas.com/stations/<station-id>.<ext>` using
 [Radio Browser](https://www.radio-browser.info/) station IDs.
 
+To change a logo on Broadcast Atlas, fix it in this collection first. The site
+takes published changes the next morning and serves its own saved copy,
+including a small version. Human-made pictures in `made/<station-id>.png` are
+a last choice after `stations/`; the daily public manifest indexes them too.
+
 You can [search by station name, country, or Radio Browser ID and copy a logo address](https://radio-logos.broadcastatlas.com/).
 
 <!-- coverage:start -->

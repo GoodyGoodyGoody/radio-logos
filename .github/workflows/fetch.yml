@@ -34,6 +34,7 @@ jobs:
             git add manifest.json index.csv missing.json fetch-state.json README.md
             if [ -d stations ]; then git add stations; fi
             if [ -f removed.json ]; then git add removed.json; fi
+            if [ -f takedowns.json ]; then git add takedowns.json; fi
             git commit -m 'Fetch new radio station logos and update index'
             git push origin HEAD:main
           fi
@@ -44,6 +45,7 @@ jobs:
           mkdir _site
           cp -r index.html search.js manifest.json index.csv missing.json README.md .nojekyll _site/
           if [ -d stations ]; then cp -r stations _site/; fi
+          if [ -d made ]; then cp -r made _site/; fi
           if [ -f takedowns.json ]; then cp takedowns.json _site/; fi
           if [ -f removed.json ]; then cp removed.json _site/; fi
       - uses: actions/upload-pages-artifact@v3
