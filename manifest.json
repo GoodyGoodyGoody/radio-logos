@@ -322079,12 +322079,12 @@
     }
   ],
   "coverage": {
-    "total": 69213,
+    "total": 69254,
     "mirrored": 18946,
     "missing": 736,
     "taken_down": 0,
-    "remaining": 15236,
-    "percent": 55.18,
+    "remaining": 15257,
+    "percent": 55.15,
     "status": "being filled"
   }
 }
