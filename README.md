@@ -74,7 +74,8 @@ Logos are trademarks of their respective owners. They are hosted only so radio
 players, directories, and playlists have reliable logo addresses; no ownership
 or endorsement is claimed. Please send takedown requests to
 **info@broadcastatlas.com**, identifying the logo address
-(`radio-logos.broadcastatlas.com/stations/...`). We honor requests by removing
+(`radio-logos.broadcastatlas.com/stations/...`);
+[what to write is on Broadcast Atlas](https://broadcastatlas.com/takedown#logos). We honor requests by removing
 the file and listing its path in [takedowns.json](takedowns.json), which
 permanently prevents re-adding. No requester details are published. Old Git
 history and third-party caches may retain copies; contact us if removal from
