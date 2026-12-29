@@ -14,7 +14,7 @@ You can fill in or replace radio logos in a whole playlist right in your browser
 [search by station name, country, or Radio Browser ID and copy a logo address](https://radio-logos.broadcastatlas.com/).
 
 <!-- coverage:start -->
-Hosted: **18,493 radio station logos** (69,184 stations in Radio Browser; 543 recently missing, 0 taken down).
+Hosted: **18,946 radio station logos** (69,213 stations in Radio Browser; 736 recently missing, 0 taken down).
 <!-- coverage:end -->
 
 ## Add a radio station logo
