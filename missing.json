@@ -3990,5 +3990,153 @@
   {
     "station_id": "5f14827c-3d48-4d0b-ab31-ed17605fcfa2",
     "checked_at": "2026-12-30T11:56:59.138Z"
+  },
+  {
+    "station_id": "5fc00f28-0345-4271-815f-ae0eda36f2cf",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "6067eccb-ae5c-4b12-856f-593f21510da0",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "60a8b034-e7eb-432b-9daa-55e74eebde42",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "60c059c9-defa-490d-b785-63d5fd6266bd",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "61208127-81dc-4f5b-ae3b-d3911ccb2fdf",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "618c6de2-81eb-44cc-ada9-0bebec70fecb",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "61dcd569-b287-4b3b-9f36-d40151b08348",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "62934340-5dac-498a-8fbc-72bbdd95ea47",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "62e00c87-2eec-4e2b-b86b-0c6bcf79759d",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "6370d493-2b35-4792-a61e-09e29f72a6d1",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "6399697c-679d-44e4-aa47-3e36deb715cb",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "64617b4f-7945-4dcc-9d44-5b4ea86784fe",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "64662ae7-ff9a-4498-a80e-14d62a1eb924",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "649fa60b-da53-4974-88d8-e1c4382ad2a5",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "64e77823-6714-4447-b1f0-c7de1d5af253",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "64ee8bd6-1acf-481a-9fae-ac42f3f84d9c",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "6510eb5a-277b-473a-af6a-7bb4f482fea6",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "65a08ec9-d0d8-417d-b432-57f91ed66eef",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "65d44222-a495-4175-9693-4d90ff8fcb37",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "65e292a0-d2fd-470b-8237-d9233f4b39ae",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "65f1f4ed-cbe4-4db3-8312-39f03607a012",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "65f38b99-ddb4-4e04-8a0a-67724924fb5e",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "662ef832-110b-4eb4-a2bc-d9bc3069f620",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "66567ad1-0ec8-4008-8a53-7492e628f3f9",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "666927b0-1e29-4026-99b0-fcb556ce4837",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "66ef8af2-6c65-44c3-b78c-313cc1405a76",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "66ffd390-cb20-4861-afc4-412d7e6a0eac",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "6703db74-5c49-4528-ae6a-0cf30df969ad",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "67b2709a-4d09-4812-a5ac-b908477c947c",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "6807d9af-7066-4424-bf0b-b2777475dd24",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "68b74efa-4739-4aa2-a5f5-4c9588a71458",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "68cb9ca2-8fa9-4c93-97ad-1fbfa8a8c1d2",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "68dd5238-3809-4a00-abae-247b0ac08003",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "690082e4-bf38-4fd2-a35b-f0955bb4b8b0",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "6a01a155-638a-4766-8ff0-9712a918d453",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "6a3eceae-46c0-48e1-bbd1-5d92244a2ac7",
+    "checked_at": "2026-12-31T12:25:01.718Z"
+  },
+  {
+    "station_id": "6a5b8ef0-e578-4c40-95b5-c5e2dc55a7ec",
+    "checked_at": "2026-12-31T12:25:01.718Z"
   }
 ]
